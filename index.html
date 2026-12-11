@@ -1,0 +1,2010 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Newlife — Psixoloji Mərkəz | Jurnal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <style>
+        :root {
+            --bg-main: #f2f5f4;
+            --bg-sidebar: #0c2422;
+            --bg-sidebar-hover: #163835;
+            --bg-card: #ffffff;
+            --text-primary: #0f172a;
+            --text-secondary: #64748b;
+            --text-light: #f8fafc;
+            --accent: #0d9488;
+            --accent-hover: #0f766e;
+            --accent-soft: #ccfbf1;
+            --border: #e2e8f0;
+
+            --present-bg: #dcfce7;
+            --present-text: #15803d;
+            --absent-bg: #fee2e2;
+            --absent-text: #b91c1c;
+
+            --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+            --shadow-md: 0 8px 20px -4px rgba(15, 23, 42, 0.07);
+            --shadow-lg: 0 24px 42px -10px rgba(15, 23, 42, 0.2);
+            --radius: 15px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-primary);
+            display: flex;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* ================= SIDEBAR ================= */
+        .sidebar {
+            width: 295px;
+            background: linear-gradient(180deg, var(--bg-sidebar) 0%, #081817 100%);
+            color: var(--text-light);
+            display: flex;
+            flex-direction: column;
+            padding: 24px 18px;
+            flex-shrink: 0;
+            box-shadow: 4px 0 24px rgba(0, 0, 0, 0.08);
+            z-index: 10;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 0 6px 22px 6px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 22px;
+        }
+
+        .brand-logo {
+            width: 44px;
+            height: 44px;
+            background: linear-gradient(135deg, #14b8a6, #0d9488);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: #ffffff;
+            box-shadow: 0 6px 16px rgba(20, 184, 166, 0.35);
+        }
+
+        .brand-text h1 {
+            font-size: 20px;
+            font-weight: 700;
+            letter-spacing: -0.4px;
+            color: #ffffff;
+        }
+
+        .brand-text span {
+            font-size: 11px;
+            color: #94a3b8;
+            text-transform: uppercase;
+            letter-spacing: 0.7px;
+            display: block;
+            margin-top: 2px;
+        }
+
+        .sidebar-label {
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #94a3b8;
+            padding: 0 10px;
+            margin-bottom: 10px;
+        }
+
+        .modules-list {
+            flex: 1;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            margin-bottom: 14px;
+            padding-right: 2px;
+        }
+
+        .module-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 11px 14px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            color: #cbd5e1;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .module-item:hover {
+            background: var(--bg-sidebar-hover);
+            color: #ffffff;
+        }
+
+        .module-item.active {
+            background: var(--accent);
+            color: #ffffff;
+            font-weight: 600;
+            box-shadow: 0 4px 14px rgba(13, 148, 136, 0.35);
+        }
+
+        .module-item-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 0;
+        }
+
+        .module-item-left span {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .module-count {
+            background: rgba(255, 255, 255, 0.16);
+            padding: 2px 8px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 600;
+            flex-shrink: 0;
+        }
+
+        .btn-new-module {
+            width: 100%;
+            padding: 12px 14px;
+            background: rgba(255, 255, 255, 0.07);
+            border: 1px dashed rgba(255, 255, 255, 0.28);
+            color: #ffffff;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.2s ease;
+        }
+
+        .btn-new-module:hover {
+            background: rgba(20, 184, 166, 0.16);
+            border-color: #2dd4bf;
+        }
+
+        .sidebar-footer {
+            margin-top: 16px;
+            padding-top: 16px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 12px;
+            color: #94a3b8;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .storage-badge {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            color: #cbd5e1;
+            margin-bottom: 2px;
+        }
+
+        .backup-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+
+        .backup-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            color: #e2e8f0;
+            padding: 8px 10px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            transition: all 0.2s ease;
+        }
+
+        .backup-btn:hover {
+            background: rgba(255, 255, 255, 0.12);
+            color: #ffffff;
+        }
+
+        /* ================= MAIN CONTENT ================= */
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            padding: 28px 36px;
+            max-width: 1420px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .director-badge {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .director-avatar {
+            width: 46px;
+            height: 46px;
+            border-radius: 13px;
+            background: linear-gradient(135deg, var(--bg-sidebar), var(--accent));
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 16px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .director-info h2 {
+            font-size: 19px;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .director-info p {
+            font-size: 13px;
+            color: var(--text-secondary);
+            margin-top: 2px;
+        }
+
+        /* Language Switcher */
+        .lang-switcher {
+            display: flex;
+            background: var(--bg-card);
+            padding: 4px;
+            border-radius: 12px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border);
+            gap: 2px;
+        }
+
+        .lang-btn {
+            padding: 7px 14px;
+            border: none;
+            background: transparent;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .lang-btn.active {
+            background: var(--bg-sidebar);
+            color: #ffffff;
+        }
+
+        /* Stats */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 18px;
+            margin-bottom: 24px;
+        }
+
+        .stat-card {
+            background: var(--bg-card);
+            padding: 20px 22px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-md);
+            border: 1px solid rgba(15, 23, 42, 0.04);
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            transition: transform 0.2s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-2px);
+        }
+
+        .stat-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            flex-shrink: 0;
+        }
+
+        .stat-icon.blue { background: #e0f2fe; color: #0284c7; }
+        .stat-icon.green { background: #dcfce7; color: #16a34a; }
+        .stat-icon.red { background: #fee2e2; color: #dc2626; }
+
+        .stat-details span {
+            font-size: 13px;
+            color: var(--text-secondary);
+            font-weight: 500;
+            display: block;
+        }
+
+        .stat-details h3 {
+            font-size: 26px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-top: 3px;
+        }
+
+        /* Journal Card */
+        .journal-container {
+            background: var(--bg-card);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-md);
+            border: 1px solid rgba(15, 23, 42, 0.04);
+            overflow: hidden;
+        }
+
+        .journal-header {
+            padding: 20px 24px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+
+        .module-title-block {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .module-title-block h2 {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .btn-soft-action {
+            background: #f8fafc;
+            color: var(--text-secondary);
+            border: 1px solid var(--border);
+            padding: 7px 12px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            transition: all 0.2s ease;
+        }
+
+        .btn-soft-action:hover {
+            color: var(--text-primary);
+            border-color: #cbd5e1;
+            background: #f1f5f9;
+        }
+
+        .btn-delete-module {
+            background: #fee2e2;
+            color: #dc2626;
+            border: none;
+            padding: 7px 12px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            transition: background 0.2s ease;
+        }
+
+        .btn-delete-module:hover {
+            background: #fecaca;
+        }
+
+        .journal-actions {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .search-box {
+            position: relative;
+        }
+
+        .search-box i {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-secondary);
+            font-size: 16px;
+            pointer-events: none;
+        }
+
+        .search-box input {
+            padding: 10px 14px 10px 36px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            font-size: 14px;
+            outline: none;
+            width: 195px;
+            transition: border-color 0.2s ease;
+        }
+
+        .search-box input:focus {
+            border-color: var(--accent);
+        }
+
+        .filter-select {
+            padding: 10px 13px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            font-size: 14px;
+            outline: none;
+            background: #ffffff;
+            color: var(--text-primary);
+            cursor: pointer;
+        }
+
+        .filter-select:focus {
+            border-color: var(--accent);
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: #ffffff;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            box-shadow: 0 3px 10px rgba(13, 148, 136, 0.25);
+            transition: all 0.2s ease;
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-hover);
+            transform: translateY(-1px);
+        }
+
+        /* Table */
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        th {
+            background: #f8fafc;
+            padding: 13px 22px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            color: var(--text-secondary);
+            border-bottom: 1px solid var(--border);
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 15px 22px;
+            border-bottom: 1px solid var(--border);
+            font-size: 14px;
+            vertical-align: middle;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:hover td {
+            background: #f9fbfb;
+        }
+
+        .student-cell {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .student-avatar {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background: var(--accent-soft);
+            color: var(--accent-hover);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 13px;
+            flex-shrink: 0;
+        }
+
+        .diagnosis-tag {
+            display: inline-block;
+            padding: 4px 10px;
+            background: #f1f5f9;
+            color: #334155;
+            border-radius: 7px;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .diagnosis-empty {
+            color: #94a3b8;
+            font-style: italic;
+            font-size: 13px;
+        }
+
+        .badge-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: 500;
+            color: var(--text-primary);
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            padding: 5px 10px;
+            border-radius: 8px;
+            font-size: 13px;
+            white-space: nowrap;
+        }
+
+        /* Attendance Toggle */
+        .attendance-toggle {
+            display: inline-flex;
+            gap: 5px;
+            background: #f1f5f9;
+            padding: 4px;
+            border-radius: 10px;
+        }
+
+        .att-btn {
+            border: none;
+            padding: 6px 12px;
+            border-radius: 7px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            background: transparent;
+            color: var(--text-secondary);
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            white-space: nowrap;
+        }
+
+        .att-btn:hover {
+            color: var(--text-primary);
+        }
+
+        .att-btn.present.active {
+            background: var(--present-bg);
+            color: var(--present-text);
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+        }
+
+        .att-btn.absent.active {
+            background: var(--absent-bg);
+            color: var(--absent-text);
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+        }
+
+        .row-actions {
+            display: flex;
+            gap: 7px;
+        }
+
+        .icon-btn {
+            width: 34px;
+            height: 34px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: #ffffff;
+            color: var(--text-secondary);
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            transition: all 0.2s ease;
+        }
+
+        .icon-btn:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .icon-btn.delete:hover {
+            border-color: #ef4444;
+            color: #ef4444;
+            background: #fef2f2;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 56px 24px;
+            color: var(--text-secondary);
+        }
+
+        .empty-state i {
+            font-size: 46px;
+            color: #cbd5e1;
+            margin-bottom: 12px;
+            display: inline-block;
+        }
+
+        .empty-state h3 {
+            font-size: 17px;
+            color: var(--text-primary);
+            margin-bottom: 6px;
+        }
+
+        /* ================= MODALS ================= */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.55);
+            backdrop-filter: blur(4px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 100;
+            padding: 16px;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.2s ease, visibility 0.2s ease;
+        }
+
+        .modal-overlay.open {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal {
+            background: #ffffff;
+            width: 100%;
+            max-width: 490px;
+            border-radius: 16px;
+            padding: 26px;
+            box-shadow: var(--shadow-lg);
+            max-height: 92vh;
+            overflow-y: auto;
+            transform: translateY(12px) scale(0.985);
+            transition: transform 0.22s ease;
+        }
+
+        .modal-overlay.open .modal {
+            transform: translateY(0) scale(1);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .modal-header h3 {
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 22px;
+            color: var(--text-secondary);
+            cursor: pointer;
+            line-height: 1;
+        }
+
+        .preset-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+
+        .preset-chip {
+            border: 1px solid var(--border);
+            background: #f8fafc;
+            color: var(--text-primary);
+            padding: 7px 12px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.18s ease;
+        }
+
+        .preset-chip:hover,
+        .preset-chip.selected {
+            background: var(--accent-soft);
+            border-color: var(--accent);
+            color: var(--accent-hover);
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: var(--text-primary);
+        }
+
+        .form-group label span.opt {
+            font-weight: 400;
+            color: var(--text-secondary);
+            font-size: 12px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 10px 13px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            font-size: 14px;
+            outline: none;
+            background: #ffffff;
+            color: var(--text-primary);
+            transition: border-color 0.2s ease;
+        }
+
+        .form-control:focus {
+            border-color: var(--accent);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .modal-footer {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 22px;
+        }
+
+        .btn-secondary {
+            background: #f1f5f9;
+            color: var(--text-primary);
+            border: none;
+            padding: 10px 18px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .btn-danger {
+            background: #dc2626;
+            color: #ffffff;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .confirm-text {
+            font-size: 14px;
+            line-height: 1.55;
+            color: var(--text-secondary);
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            background: var(--bg-sidebar);
+            color: #ffffff;
+            padding: 12px 18px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 500;
+            box-shadow: var(--shadow-lg);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transform: translateY(110px);
+            opacity: 0;
+            transition: all 0.28s ease;
+            z-index: 200;
+        }
+
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        @media (max-width: 900px) {
+            body {
+                flex-direction: column;
+            }
+            .sidebar {
+                width: 100%;
+                padding: 16px;
+            }
+            .modules-list {
+                flex-direction: row;
+                overflow-x: auto;
+                padding-bottom: 6px;
+            }
+            .module-item {
+                flex-shrink: 0;
+            }
+            .main-content {
+                padding: 20px 16px;
+            }
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-logo">
+                <i class="ph-fill ph-plant"></i>
+            </div>
+            <div class="brand-text">
+                <h1>Newlife</h1>
+                <span data-i18n="centerSubtitle">Psixoloji Mərkəz</span>
+            </div>
+        </div>
+
+        <div class="sidebar-label" data-i18n="modulesLabel">Modullar</div>
+
+        <div class="modules-list" id="modulesList"></div>
+
+        <button class="btn-new-module" type="button" onclick="openModuleModal()">
+            <i class="ph ph-plus-circle"></i>
+            <span data-i18n="createModuleBtn">Yeni modul yarat</span>
+        </button>
+
+        <div class="sidebar-footer">
+            <div class="storage-badge">
+                <i class="ph-fill ph-hard-drives" style="color:#14b8a6; font-size:16px;"></i>
+                <span data-i18n="localStorageNote">LocalStorage-da daimi saxlanılır</span>
+            </div>
+            <div class="backup-actions">
+                <button class="backup-btn" type="button" onclick="exportBackup()">
+                    <i class="ph ph-download-simple"></i>
+                    <span data-i18n="exportShortBtn">Yüklə</span>
+                </button>
+                <button class="backup-btn" type="button" onclick="triggerImportBackup()">
+                    <i class="ph ph-upload-simple"></i>
+                    <span data-i18n="importShortBtn">Bərpa et</span>
+                </button>
+            </div>
+            <input type="file" id="importFileInput" accept=".json,application/json" style="display:none;" onchange="importBackup(event)">
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+        <header class="top-bar">
+            <div class="director-badge">
+                <div class="director-avatar">NL</div>
+                <div class="director-info">
+                    <h2 data-i18n="directorTitle">Direktor Jurnal Paneli</h2>
+                    <p id="currentDateText"></p>
+                </div>
+            </div>
+
+            <div class="lang-switcher" role="group" aria-label="Language switcher">
+                <button class="lang-btn active" type="button" data-lang="az" onclick="setLanguage('az')">AZ</button>
+                <button class="lang-btn" type="button" data-lang="ru" onclick="setLanguage('ru')">RU</button>
+                <button class="lang-btn" type="button" data-lang="en" onclick="setLanguage('en')">EN</button>
+            </div>
+        </header>
+
+        <section class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon blue"><i class="ph-fill ph-users-three"></i></div>
+                <div class="stat-details">
+                    <span data-i18n="statTotal">Modulda tələbələr</span>
+                    <h3 id="statTotal">0</h3>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon green"><i class="ph-fill ph-check-circle"></i></div>
+                <div class="stat-details">
+                    <span data-i18n="statPresent">Gəldi</span>
+                    <h3 id="statPresent">0</h3>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon red"><i class="ph-fill ph-x-circle"></i></div>
+                <div class="stat-details">
+                    <span data-i18n="statAbsent">Gəlmədi</span>
+                    <h3 id="statAbsent">0</h3>
+                </div>
+            </div>
+        </section>
+
+        <section class="journal-container">
+            <div class="journal-header">
+                <div class="module-title-block">
+                    <h2 id="activeModuleTitle">—</h2>
+                    <button class="btn-soft-action" type="button" id="resetStatusBtn" onclick="openResetAttendanceConfirm()">
+                        <i class="ph ph-arrow-counter-clockwise"></i>
+                        <span data-i18n="resetAttendanceBtn">Statusları sıfırla</span>
+                    </button>
+                    <button class="btn-delete-module" type="button" id="deleteModuleBtn" onclick="openDeleteModuleConfirm()">
+                        <i class="ph ph-trash"></i>
+                        <span data-i18n="deleteModuleBtn">Modulu sil</span>
+                    </button>
+                </div>
+
+                <div class="journal-actions">
+                    <div class="search-box">
+                        <i class="ph ph-magnifying-glass"></i>
+                        <input type="text" id="searchInput" oninput="renderJournal()" data-i18n-placeholder="searchPlaceholder" placeholder="Ad üzrə axtar...">
+                    </div>
+
+                    <select class="filter-select" id="dayFilter" onchange="renderJournal()">
+                        <option value="all" data-i18n="allDays">Bütün günlər</option>
+                        <option value="mon" data-i18n="day_mon">Bazar ertəsi</option>
+                        <option value="tue" data-i18n="day_tue">Çərşənbə axşamı</option>
+                        <option value="wed" data-i18n="day_wed">Çərşənbə</option>
+                        <option value="thu" data-i18n="day_thu">Cümə axşamı</option>
+                        <option value="fri" data-i18n="day_fri">Cümə</option>
+                        <option value="sat" data-i18n="day_sat">Şənbə</option>
+                        <option value="sun" data-i18n="day_sun">Bazar</option>
+                    </select>
+
+                    <select class="filter-select" id="statusFilter" onchange="renderJournal()">
+                        <option value="all" data-i18n="allStatuses">Bütün statuslar</option>
+                        <option value="present" data-i18n="statusPresent">Gəldi</option>
+                        <option value="absent" data-i18n="statusAbsent">Gəlmədi</option>
+                        <option value="none" data-i18n="statusUnset">Seçilməyib</option>
+                    </select>
+
+                    <button class="btn-primary" type="button" id="addStudentBtn" onclick="openStudentModal()">
+                        <i class="ph ph-user-plus"></i>
+                        <span data-i18n="addStudentBtn">Tələbə əlavə et</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th data-i18n="colName">Ad Soyad</th>
+                            <th data-i18n="colDiagnosis">Diaqnoz / Qeyd</th>
+                            <th data-i18n="colDay">Gün</th>
+                            <th data-i18n="colTime">Saat</th>
+                            <th data-i18n="colStatus">Gəliş statusu</th>
+                            <th data-i18n="colActions">Əməliyyat</th>
+                        </tr>
+                    </thead>
+                    <tbody id="studentsTableBody"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <!-- MODAL: CREATE MODULE -->
+    <div class="modal-overlay" id="moduleModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 data-i18n="modalCreateModuleTitle">Yeni modul yarat</h3>
+                <button class="close-modal" type="button" onclick="closeModal('moduleModal')">&times;</button>
+            </div>
+            <form onsubmit="saveModule(event)">
+                <div class="form-group">
+                    <label data-i18n="presetLabel">Hazır mərkəz istiqamətini seçin (istəyə bağlı)</label>
+                    <div class="preset-chips" id="presetChips"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="moduleNameInput" data-i18n="moduleNameLabel">Modulun adı</label>
+                    <input type="text" class="form-control" id="moduleNameInput" required data-i18n-placeholder="moduleNamePlaceholder" placeholder="Məsələn: Art-terapiya və ya öz adınız...">
+                </div>
+
+                <div class="modal-footer">
+                    <button class="btn-secondary" type="button" onclick="closeModal('moduleModal')" data-i18n="cancelBtn">Ləğv et</button>
+                    <button class="btn-primary" type="submit" data-i18n="saveBtn">Yadda saxla</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL: ADD / EDIT STUDENT -->
+    <div class="modal-overlay" id="studentModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 id="studentModalTitle" data-i18n="modalAddStudentTitle">Tələbə əlavə et</h3>
+                <button class="close-modal" type="button" onclick="closeModal('studentModal')">&times;</button>
+            </div>
+            <form onsubmit="saveStudent(event)">
+                <input type="hidden" id="editingStudentId">
+
+                <div class="form-group">
+                    <label for="studentNameInput" data-i18n="studentNameLabel">Tələbənin adı</label>
+                    <input type="text" class="form-control" id="studentNameInput" required data-i18n-placeholder="studentNamePlaceholder" placeholder="Ad və soyad">
+                </div>
+
+                <div class="form-group">
+                    <label for="studentDiagnosisInput">
+                        <span data-i18n="diagnosisLabel">Diaqnoz</span>
+                        <span class="opt" data-i18n="optionalTag">(istəyə bağlı)</span>
+                    </label>
+                    <input type="text" class="form-control" id="studentDiagnosisInput" data-i18n-placeholder="diagnosisPlaceholder" placeholder="Məsələn: Təşviş, loqopediya, qeyd...">
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="studentDayInput" data-i18n="colDay">Gün</label>
+                        <select class="form-control" id="studentDayInput" required>
+                            <option value="mon" data-i18n="day_mon">Bazar ertəsi</option>
+                            <option value="tue" data-i18n="day_tue">Çərşənbə axşamı</option>
+                            <option value="wed" data-i18n="day_wed">Çərşənbə</option>
+                            <option value="thu" data-i18n="day_thu">Cümə axşamı</option>
+                            <option value="fri" data-i18n="day_fri">Cümə</option>
+                            <option value="sat" data-i18n="day_sat">Şənbə</option>
+                            <option value="sun" data-i18n="day_sun">Bazar</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="studentTimeInput" data-i18n="colTime">Saat</label>
+                        <input type="time" class="form-control" id="studentTimeInput" value="10:00" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="studentStatusInput" data-i18n="colStatus">Gəliş statusu</label>
+                    <select class="form-control" id="studentStatusInput">
+                        <option value="none" data-i18n="statusUnset">Seçilməyib</option>
+                        <option value="present" data-i18n="statusPresent">Gəldi</option>
+                        <option value="absent" data-i18n="statusAbsent">Gəlmədi</option>
+                    </select>
+                </div>
+
+                <div class="modal-footer">
+                    <button class="btn-secondary" type="button" onclick="closeModal('studentModal')" data-i18n="cancelBtn">Ləğv et</button>
+                    <button class="btn-primary" type="submit" data-i18n="saveBtn">Yadda saxla</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL: CONFIRM ACTION -->
+    <div class="modal-overlay" id="confirmModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 id="confirmTitle" data-i18n="confirmTitle">Təsdiqləyin</h3>
+                <button class="close-modal" type="button" onclick="closeModal('confirmModal')">&times;</button>
+            </div>
+            <p class="confirm-text" id="confirmMessage"></p>
+            <div class="modal-footer">
+                <button class="btn-secondary" type="button" onclick="closeModal('confirmModal')" data-i18n="cancelBtn">Ləğv et</button>
+                <button class="btn-danger" type="button" id="confirmActionBtn" data-i18n="confirmBtn">Təsdiqlə</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST -->
+    <div class="toast" id="toast">
+        <i class="ph-fill ph-check-circle" id="toastIcon" style="color:#2dd4bf; font-size:18px;"></i>
+        <span id="toastText"></span>
+    </div>
+
+    <script>
+        const STORAGE_KEY = 'newlife_psychology_journal_v2';
+
+        const DAYS_ORDER = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'];
+
+        const PRESET_MODULES = [
+            { id: 'preset_art', az: 'Art-terapiya', ru: 'Арт-терапия', en: 'Art Therapy' },
+            { id: 'preset_cbt', az: 'Koqnitiv-davranış terapiyası', ru: 'КПТ (Когнитивно-поведенческая)', en: 'Cognitive Behavioral Therapy' },
+            { id: 'preset_child', az: 'Uşaq psixologiyası', ru: 'Детская психология', en: 'Child Psychology' },
+            { id: 'preset_family', az: 'Ailə və münasibətlər', ru: 'Семейная психология', en: 'Family & Relationships' },
+            { id: 'preset_speech', az: 'Loqopediya və nitq', ru: 'Логопедия и речь', en: 'Speech & Language' },
+            { id: 'preset_neuro', az: 'Neyropsixologiya', ru: 'Нейропсихология', en: 'Neuropsychology' }
+        ];
+
+        const I18N = {
+            az: {
+                centerSubtitle: 'Psixoloji Mərkəz',
+                modulesLabel: 'Modullar',
+                createModuleBtn: 'Yeni modul yarat',
+                localStorageNote: 'LocalStorage-da daimi saxlanılır',
+                exportShortBtn: 'Yüklə',
+                importShortBtn: 'Bərpa et',
+                directorTitle: 'Direktor Jurnal Paneli',
+                statTotal: 'Modulda tələbələr',
+                statPresent: 'Gəldi',
+                statAbsent: 'Gəlmədi',
+                resetAttendanceBtn: 'Statusları sıfırla',
+                deleteModuleBtn: 'Modulu sil',
+                searchPlaceholder: 'Ad üzrə axtar...',
+                allDays: 'Bütün günlər',
+                allStatuses: 'Bütün statuslar',
+                day_mon: 'Bazar ertəsi',
+                day_tue: 'Çərşənbə axşamı',
+                day_wed: 'Çərşənbə',
+                day_thu: 'Cümə axşamı',
+                day_fri: 'Cümə',
+                day_sat: 'Şənbə',
+                day_sun: 'Bazar',
+                addStudentBtn: 'Tələbə əlavə et',
+                colName: 'Ad Soyad',
+                colDiagnosis: 'Diaqnoz / Qeyd',
+                colDay: 'Gün',
+                colTime: 'Saat',
+                colStatus: 'Gəliş statusu',
+                colActions: 'Əməliyyat',
+                statusPresent: 'Gəldi',
+                statusAbsent: 'Gəlmədi',
+                statusUnset: 'Seçilməyib',
+                noDiagnosis: 'Qeyd edilməyib',
+                modalCreateModuleTitle: 'Yeni modul yarat',
+                presetLabel: 'Hazır mərkəz istiqamətini seçin (istəyə bağlı)',
+                moduleNameLabel: 'Modulun adı',
+                moduleNamePlaceholder: 'Məsələn: Art-terapiya və ya öz adınız...',
+                modalAddStudentTitle: 'Tələbə əlavə et',
+                modalEditStudentTitle: 'Tələbəni redaktə et',
+                studentNameLabel: 'Tələbənin adı',
+                studentNamePlaceholder: 'Ad və soyad',
+                diagnosisLabel: 'Diaqnoz',
+                optionalTag: '(istəyə bağlı)',
+                diagnosisPlaceholder: 'Məsələn: Təşviş, loqopediya, qeyd...',
+                cancelBtn: 'Ləğv et',
+                saveBtn: 'Yadda saxla',
+                confirmTitle: 'Təsdiqləyin',
+                confirmBtn: 'Təsdiqlə',
+                confirmDeleteModuleMsg: '"{name}" modulunu və içindəki bütün tələbələri həmişəlik silmək istəyirsiniz?',
+                confirmDeleteStudentMsg: '"{name}" adlı tələbəni jurnaldan silmək istəyirsiniz?',
+                confirmResetAttendanceMsg: '"{name}" modulundakı bütün tələbələrin gəliş statusunu "Seçilməyib" vəziyyətinə qaytarmaq istəyirsiniz?',
+                emptyNoModulesTitle: 'Hələ heç bir modul yoxdur',
+                emptyNoModulesDesc: 'Başlamaq üçün soldan "Yeni modul yarat" düyməsini basın.',
+                emptyNoStudentsTitle: 'Uyğun tələbə tapılmadı',
+                emptyNoStudentsDesc: 'Yeni tələbə əlavə edin və ya filtrləri yoxlayın.',
+                toastModuleCreated: 'Modul yaradıldı və yadda saxlanıldı',
+                toastModuleDeleted: 'Modul silindi',
+                toastStudentAdded: 'Tələbə jurnala əlavə edildi',
+                toastStudentUpdated: 'Məlumatlar yeniləndi',
+                toastStudentDeleted: 'Tələbə silindi',
+                toastAttendanceReset: 'Statuslar sıfırlandı',
+                toastExported: 'Ehtiyat nüsxə yükləndi',
+                toastImported: 'Baza uğurla bərpa edildi',
+                toastImportError: 'Yanlış JSON faylı',
+                locale: 'az-AZ'
+            },
+            ru: {
+                centerSubtitle: 'Психологический центр',
+                modulesLabel: 'Модули',
+                createModuleBtn: 'Создать модуль',
+                localStorageNote: 'Навсегда сохраняется в LocalStorage',
+                exportShortBtn: 'Скачать',
+                importShortBtn: 'Загрузить',
+                directorTitle: 'Журнал директора',
+                statTotal: 'Учеников в модуле',
+                statPresent: 'Пришёл',
+                statAbsent: 'Не пришёл',
+                resetAttendanceBtn: 'Сбросить отметки',
+                deleteModuleBtn: 'Удалить модуль',
+                searchPlaceholder: 'Поиск по имени...',
+                allDays: 'Все дни недели',
+                allStatuses: 'Все статусы',
+                day_mon: 'Понедельник',
+                day_tue: 'Вторник',
+                day_wed: 'Среда',
+                day_thu: 'Четверг',
+                day_fri: 'Пятница',
+                day_sat: 'Суббота',
+                day_sun: 'Воскресенье',
+                addStudentBtn: 'Добавить ученика',
+                colName: 'Имя ученика',
+                colDiagnosis: 'Диагноз / Заметка',
+                colDay: 'День',
+                colTime: 'Время',
+                colStatus: 'Посещение',
+                colActions: 'Действия',
+                statusPresent: 'Пришёл',
+                statusAbsent: 'Не пришёл',
+                statusUnset: 'Не выбрано',
+                noDiagnosis: 'Не указан',
+                modalCreateModuleTitle: 'Создать новый модуль',
+                presetLabel: 'Выберите готовое направление центра (необязательно)',
+                moduleNameLabel: 'Название модуля',
+                moduleNamePlaceholder: 'Например: Арт-терапия или своё название...',
+                modalAddStudentTitle: 'Добавить ученика',
+                modalEditStudentTitle: 'Редактировать ученика',
+                studentNameLabel: 'Имя ученика',
+                studentNamePlaceholder: 'Имя и фамилия',
+                diagnosisLabel: 'Диагноз',
+                optionalTag: '(по желанию)',
+                diagnosisPlaceholder: 'Например: Тревожность, логопедия, заметка...',
+                cancelBtn: 'Отмена',
+                saveBtn: 'Сохранить',
+                confirmTitle: 'Подтвердите действие',
+                confirmBtn: 'Подтвердить',
+                confirmDeleteModuleMsg: 'Удалить модуль «{name}» и всех учеников в нём навсегда?',
+                confirmDeleteStudentMsg: 'Удалить ученика «{name}» из журнала?',
+                confirmResetAttendanceMsg: 'Сбросить отметки посещения у всех учеников в модуле «{name}»?',
+                emptyNoModulesTitle: 'Модулей пока нет',
+                emptyNoModulesDesc: 'Нажмите «Создать модуль» слева, чтобы начать работу.',
+                emptyNoStudentsTitle: 'Ученики не найдены',
+                emptyNoStudentsDesc: 'Добавьте ученика или измените параметры фильтра.',
+                toastModuleCreated: 'Модуль создан и сохранён',
+                toastModuleDeleted: 'Модуль удалён',
+                toastStudentAdded: 'Ученик добавлен в журнал',
+                toastStudentUpdated: 'Данные обновлены',
+                toastStudentDeleted: 'Ученик удалён',
+                toastAttendanceReset: 'Отметки посещения сброшены',
+                toastExported: 'Резервная копия скачана',
+                toastImported: 'База успешно восстановлена',
+                toastImportError: 'Некорректный JSON-файл',
+                locale: 'ru-RU'
+            },
+            en: {
+                centerSubtitle: 'Psychological Center',
+                modulesLabel: 'Modules',
+                createModuleBtn: 'Create module',
+                localStorageNote: 'Saved permanently in LocalStorage',
+                exportShortBtn: 'Export',
+                importShortBtn: 'Import',
+                directorTitle: 'Director Attendance Journal',
+                statTotal: 'Students in module',
+                statPresent: 'Present',
+                statAbsent: 'Absent',
+                resetAttendanceBtn: 'Reset marks',
+                deleteModuleBtn: 'Delete module',
+                searchPlaceholder: 'Search by name...',
+                allDays: 'All days of week',
+                allStatuses: 'All statuses',
+                day_mon: 'Monday',
+                day_tue: 'Tuesday',
+                day_wed: 'Wednesday',
+                day_thu: 'Thursday',
+                day_fri: 'Friday',
+                day_sat: 'Saturday',
+                day_sun: 'Sunday',
+                addStudentBtn: 'Add student',
+                colName: 'Student Name',
+                colDiagnosis: 'Diagnosis / Note',
+                colDay: 'Day',
+                colTime: 'Time',
+                colStatus: 'Attendance',
+                colActions: 'Actions',
+                statusPresent: 'Present',
+                statusAbsent: 'Absent',
+                statusUnset: 'Not set',
+                noDiagnosis: 'Not specified',
+                modalCreateModuleTitle: 'Create new module',
+                presetLabel: 'Choose a center preset (optional)',
+                moduleNameLabel: 'Module name',
+                moduleNamePlaceholder: 'e.g. Art Therapy or your custom title...',
+                modalAddStudentTitle: 'Add student',
+                modalEditStudentTitle: 'Edit student',
+                studentNameLabel: 'Student name',
+                studentNamePlaceholder: 'Full name',
+                diagnosisLabel: 'Diagnosis',
+                optionalTag: '(optional)',
+                diagnosisPlaceholder: 'e.g. Anxiety, speech therapy, note...',
+                cancelBtn: 'Cancel',
+                saveBtn: 'Save',
+                confirmTitle: 'Please confirm',
+                confirmBtn: 'Confirm',
+                confirmDeleteModuleMsg: 'Permanently delete module "{name}" and all students inside it?',
+                confirmDeleteStudentMsg: 'Remove student "{name}" from the journal?',
+                confirmResetAttendanceMsg: 'Reset attendance marks for all students in "{name}"?',
+                emptyNoModulesTitle: 'No modules yet',
+                emptyNoModulesDesc: 'Click "Create module" on the left to get started.',
+                emptyNoStudentsTitle: 'No matching students',
+                emptyNoStudentsDesc: 'Add a student or adjust your active filters.',
+                toastModuleCreated: 'Module created and saved',
+                toastModuleDeleted: 'Module deleted',
+                toastStudentAdded: 'Student added to journal',
+                toastStudentUpdated: 'Details updated',
+                toastStudentDeleted: 'Student removed',
+                toastAttendanceReset: 'Attendance marks reset',
+                toastExported: 'Backup downloaded',
+                toastImported: 'Database restored successfully',
+                toastImportError: 'Invalid JSON file',
+                locale: 'en-US'
+            }
+        };
+
+        function createDefaultState() {
+            return {
+                lang: 'az',
+                activeModuleId: 'mod_default_1',
+                modules: [
+                    {
+                        id: 'mod_default_1',
+                        presetId: 'preset_cbt',
+                        customName: '',
+                        students: [
+                            {
+                                id: 'stu_1',
+                                name: 'Aysel Məmmədova',
+                                diagnosis: 'Təşviş',
+                                day: 'mon',
+                                time: '10:00',
+                                status: 'present'
+                            },
+                            {
+                                id: 'stu_2',
+                                name: 'Murad Əliyev',
+                                diagnosis: '',
+                                day: 'wed',
+                                time: '14:30',
+                                status: 'absent'
+                            },
+                            {
+                                id: 'stu_3',
+                                name: 'Nigar Həsənova',
+                                diagnosis: 'Art-dəstək',
+                                day: 'fri',
+                                time: '16:00',
+                                status: 'none'
+                            }
+                        ]
+                    }
+                ]
+            };
+        }
+
+        let state = loadState();
+        let pendingConfirmCallback = null;
+
+        function loadState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('newlife_psychology_journal_v1');
+                if (!raw) return createDefaultState();
+                const parsed = JSON.parse(raw);
+                if (!parsed || !Array.isArray(parsed.modules)) return createDefaultState();
+                return {
+                    lang: ['az', 'ru', 'en'].includes(parsed.lang) ? parsed.lang : 'az',
+                    activeModuleId: parsed.activeModuleId || (parsed.modules[0] ? parsed.modules[0].id : null),
+                    modules: parsed.modules
+                };
+            } catch (e) {
+                return createDefaultState();
+            }
+        }
+
+        function saveState() {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        }
+
+        function getModuleDisplayName(mod, lang = state.lang) {
+            if (!mod) return '';
+            if (mod.presetId) {
+                const preset = PRESET_MODULES.find(p => p.id === mod.presetId);
+                if (preset) return preset[lang] || preset.az;
+            }
+            return mod.customName || '';
+        }
+
+        function getActiveModule() {
+            return state.modules.find(m => m.id === state.activeModuleId) || null;
+        }
+
+        function t(key, vars = {}) {
+            const dict = I18N[state.lang] || I18N.az;
+            let str = dict[key] || I18N.az[key] || key;
+            Object.keys(vars).forEach(k => {
+                str = str.replace(`{${k}}`, vars[k]);
+            });
+            return str;
+        }
+
+        function setLanguage(lang) {
+            if (!I18N[lang]) return;
+            state.lang = lang;
+            document.documentElement.lang = lang;
+            saveState();
+
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.lang === lang);
+            });
+
+            applyTranslations();
+            renderAll();
+        }
+
+        function applyTranslations() {
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                el.textContent = t(el.dataset.i18n);
+            });
+            document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+                el.placeholder = t(el.dataset.i18nPlaceholder);
+            });
+            updateDateDisplay();
+        }
+
+        function updateDateDisplay() {
+            const now = new Date();
+            const formatted = now.toLocaleDateString(t('locale'), {
+                weekday: 'long',
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
+            });
+            document.getElementById('currentDateText').textContent =
+                formatted.charAt(0).toUpperCase() + formatted.slice(1);
+        }
+
+        function renderAll() {
+            renderModulesSidebar();
+            renderJournal();
+        }
+
+        function renderModulesSidebar() {
+            const container = document.getElementById('modulesList');
+            container.innerHTML = '';
+
+            state.modules.forEach(mod => {
+                const item = document.createElement('div');
+                item.className = 'module-item' + (mod.id === state.activeModuleId ? ' active' : '');
+                item.onclick = () => {
+                    state.activeModuleId = mod.id;
+                    saveState();
+                    renderAll();
+                };
+
+                const left = document.createElement('div');
+                left.className = 'module-item-left';
+
+                const icon = document.createElement('i');
+                icon.className = 'ph-fill ph-folder-notch-open';
+
+                const nameSpan = document.createElement('span');
+                nameSpan.textContent = getModuleDisplayName(mod);
+
+                left.appendChild(icon);
+                left.appendChild(nameSpan);
+
+                const countBadge = document.createElement('span');
+                countBadge.className = 'module-count';
+                countBadge.textContent = (mod.students || []).length;
+
+                item.appendChild(left);
+                item.appendChild(countBadge);
+                container.appendChild(item);
+            });
+        }
+
+        function renderJournal() {
+            const activeMod = getActiveModule();
+            const titleEl = document.getElementById('activeModuleTitle');
+            const resetBtn = document.getElementById('resetStatusBtn');
+            const delModBtn = document.getElementById('deleteModuleBtn');
+            const addStuBtn = document.getElementById('addStudentBtn');
+            const searchInput = document.getElementById('searchInput');
+            const dayFilter = document.getElementById('dayFilter');
+            const statusFilter = document.getElementById('statusFilter');
+            const tbody = document.getElementById('studentsTableBody');
+
+            if (!activeMod) {
+                titleEl.textContent = t('emptyNoModulesTitle');
+                resetBtn.style.display = 'none';
+                delModBtn.style.display = 'none';
+                addStuBtn.style.display = 'none';
+                searchInput.disabled = true;
+                dayFilter.disabled = true;
+                statusFilter.disabled = true;
+                updateStats([]);
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="6">
+                            <div class="empty-state">
+                                <i class="ph ph-folder-plus"></i>
+                                <h3>${escapeHtml(t('emptyNoModulesTitle'))}</h3>
+                                <p>${escapeHtml(t('emptyNoModulesDesc'))}</p>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            resetBtn.style.display = 'inline-flex';
+            delModBtn.style.display = 'inline-flex';
+            addStuBtn.style.display = 'inline-flex';
+            searchInput.disabled = false;
+            dayFilter.disabled = false;
+            statusFilter.disabled = false;
+            titleEl.textContent = getModuleDisplayName(activeMod);
+
+            const students = [...(activeMod.students || [])].sort((a, b) => {
+                const dayDiff = DAYS_ORDER.indexOf(a.day || 'mon') - DAYS_ORDER.indexOf(b.day || 'mon');
+                if (dayDiff !== 0) return dayDiff;
+                return (a.time || '').localeCompare(b.time || '');
+            });
+
+            updateStats(students);
+
+            const query = searchInput.value.trim().toLowerCase();
+            const selectedDay = dayFilter.value;
+            const selectedStatus = statusFilter.value;
+
+            const filtered = students.filter(stu => {
+                const nameMatch = !query || (stu.name || '').toLowerCase().includes(query);
+                const diagMatch = !query || (stu.diagnosis || '').toLowerCase().includes(query);
+                const matchesSearch = nameMatch || diagMatch;
+                const matchesDay = selectedDay === 'all' || stu.day === selectedDay;
+                const matchesStatus = selectedStatus === 'all' || (stu.status || 'none') === selectedStatus;
+                return matchesSearch && matchesDay && matchesStatus;
+            });
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="6">
+                            <div class="empty-state">
+                                <i class="ph ph-users"></i>
+                                <h3>${escapeHtml(t('emptyNoStudentsTitle'))}</h3>
+                                <p>${escapeHtml(t('emptyNoStudentsDesc'))}</p>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            tbody.innerHTML = filtered.map(stu => {
+                const initials = getInitials(stu.name);
+                const diagHtml = stu.diagnosis && stu.diagnosis.trim()
+                    ? `<span class="diagnosis-tag">${escapeHtml(stu.diagnosis.trim())}</span>`
+                    : `<span class="diagnosis-empty">${escapeHtml(t('noDiagnosis'))}</span>`;
+
+                const dayKey = DAYS_ORDER.includes(stu.day) ? stu.day : 'mon';
+                const dayLabel = t('day_' + dayKey);
+                const isPresent = stu.status === 'present';
+                const isAbsent = stu.status === 'absent';
+
+                return `
+                    <tr>
+                        <td>
+                            <div class="student-cell">
+                                <div class="student-avatar">${escapeHtml(initials)}</div>
+                                <span>${escapeHtml(stu.name)}</span>
+                            </div>
+                        </td>
+                        <td>${diagHtml}</td>
+                        <td>
+                            <span class="badge-pill">
+                                <i class="ph ph-calendar-blank"></i>
+                                ${escapeHtml(dayLabel)}
+                            </span>
+                        </td>
+                        <td>
+                            <span class="badge-pill">
+                                <i class="ph ph-clock"></i>
+                                ${escapeHtml(stu.time || '--:--')}
+                            </span>
+                        </td>
+                        <td>
+                            <div class="attendance-toggle">
+                                <button type="button"
+                                    class="att-btn present ${isPresent ? 'active' : ''}"
+                                    onclick="setAttendance('${stu.id}', '${isPresent ? 'none' : 'present'}')">
+                                    <i class="ph-bold ph-check"></i>
+                                    ${escapeHtml(t('statusPresent'))}
+                                </button>
+                                <button type="button"
+                                    class="att-btn absent ${isAbsent ? 'active' : ''}"
+                                    onclick="setAttendance('${stu.id}', '${isAbsent ? 'none' : 'absent'}')">
+                                    <i class="ph-bold ph-x"></i>
+                                    ${escapeHtml(t('statusAbsent'))}
+                                </button>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="row-actions">
+                                <button type="button" class="icon-btn" onclick="openStudentModal('${stu.id}')" title="${escapeHtml(t('modalEditStudentTitle'))}">
+                                    <i class="ph ph-pencil-simple"></i>
+                                </button>
+                                <button type="button" class="icon-btn delete" onclick="openDeleteStudentConfirm('${stu.id}')" title="${escapeHtml(t('confirmTitle'))}">
+                                    <i class="ph ph-trash"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function updateStats(students) {
+            const total = students.length;
+            const present = students.filter(s => s.status === 'present').length;
+            const absent = students.filter(s => s.status === 'absent').length;
+
+            document.getElementById('statTotal').textContent = total;
+            document.getElementById('statPresent').textContent = present;
+            document.getElementById('statAbsent').textContent = absent;
+        }
+
+        /* ================= MODULE MODAL ================= */
+        let selectedPresetId = null;
+
+        function openModuleModal() {
+            selectedPresetId = null;
+            const input = document.getElementById('moduleNameInput');
+            input.value = '';
+            renderPresetChips();
+            openModal('moduleModal');
+            setTimeout(() => input.focus(), 60);
+        }
+
+        function renderPresetChips() {
+            const chipsBox = document.getElementById('presetChips');
+            chipsBox.innerHTML = '';
+
+            PRESET_MODULES.forEach(preset => {
+                const chip = document.createElement('button');
+                chip.type = 'button';
+                chip.className = 'preset-chip' + (selectedPresetId === preset.id ? ' selected' : '');
+                chip.textContent = preset[state.lang] || preset.az;
+                chip.onclick = () => {
+                    selectedPresetId = preset.id;
+                    document.getElementById('moduleNameInput').value = preset[state.lang] || preset.az;
+                    renderPresetChips();
+                };
+                chipsBox.appendChild(chip);
+            });
+        }
+
+        function saveModule(e) {
+            e.preventDefault();
+            const input = document.getElementById('moduleNameInput');
+            const rawName = input.value.trim();
+            if (!rawName) return;
+
+            const matchedPreset = PRESET_MODULES.find(
+                p => p.id === selectedPresetId && (p.az === rawName || p.ru === rawName || p.en === rawName)
+            );
+
+            const newModule = {
+                id: 'mod_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+                presetId: matchedPreset ? matchedPreset.id : null,
+                customName: matchedPreset ? '' : rawName,
+                students: []
+            };
+
+            state.modules.push(newModule);
+            state.activeModuleId = newModule.id;
+            saveState();
+            closeModal('moduleModal');
+            renderAll();
+            showToast(t('toastModuleCreated'));
+        }
+
+        function openDeleteModuleConfirm() {
+            const mod = getActiveModule();
+            if (!mod) return;
+            const modName = getModuleDisplayName(mod);
+
+            document.getElementById('confirmTitle').textContent = t('confirmTitle');
+            document.getElementById('confirmMessage').textContent = t('confirmDeleteModuleMsg', { name: modName });
+
+            pendingConfirmCallback = () => {
+                state.modules = state.modules.filter(m => m.id !== mod.id);
+                state.activeModuleId = state.modules.length > 0 ? state.modules[0].id : null;
+                saveState();
+                renderAll();
+                showToast(t('toastModuleDeleted'));
+            };
+
+            openModal('confirmModal');
+        }
+
+        function openResetAttendanceConfirm() {
+            const mod = getActiveModule();
+            if (!mod) return;
+            const modName = getModuleDisplayName(mod);
+
+            document.getElementById('confirmTitle').textContent = t('confirmTitle');
+            document.getElementById('confirmMessage').textContent = t('confirmResetAttendanceMsg', { name: modName });
+
+            pendingConfirmCallback = () => {
+                (mod.students || []).forEach(s => {
+                    s.status = 'none';
+                });
+                saveState();
+                renderJournal();
+                showToast(t('toastAttendanceReset'));
+            };
+
+            openModal('confirmModal');
+        }
+
+        /* ================= STUDENT MODAL ================= */
+        function openStudentModal(studentId = null) {
+            const activeMod = getActiveModule();
+            if (!activeMod) return;
+
+            const modalTitle = document.getElementById('studentModalTitle');
+            const idInput = document.getElementById('editingStudentId');
+            const nameInput = document.getElementById('studentNameInput');
+            const diagInput = document.getElementById('studentDiagnosisInput');
+            const dayInput = document.getElementById('studentDayInput');
+            const timeInput = document.getElementById('studentTimeInput');
+            const statusInput = document.getElementById('studentStatusInput');
+
+            if (studentId) {
+                const stu = (activeMod.students || []).find(s => s.id === studentId);
+                if (!stu) return;
+                modalTitle.textContent = t('modalEditStudentTitle');
+                idInput.value = stu.id;
+                nameInput.value = stu.name || '';
+                diagInput.value = stu.diagnosis || '';
+                dayInput.value = DAYS_ORDER.includes(stu.day) ? stu.day : 'mon';
+                timeInput.value = stu.time || '10:00';
+                statusInput.value = stu.status || 'none';
+            } else {
+                modalTitle.textContent = t('modalAddStudentTitle');
+                idInput.value = '';
+                nameInput.value = '';
+                diagInput.value = '';
+                const currentFilterDay = document.getElementById('dayFilter').value;
+                dayInput.value = DAYS_ORDER.includes(currentFilterDay) ? currentFilterDay : 'mon';
+                timeInput.value = '10:00';
+                statusInput.value = 'none';
+            }
+
+            openModal('studentModal');
+            setTimeout(() => nameInput.focus(), 60);
+        }
+
+        function saveStudent(e) {
+            e.preventDefault();
+            const activeMod = getActiveModule();
+            if (!activeMod) return;
+
+            const id = document.getElementById('editingStudentId').value;
+            const name = document.getElementById('studentNameInput').value.trim();
+            const diagnosis = document.getElementById('studentDiagnosisInput').value.trim();
+            const day = DAYS_ORDER.includes(document.getElementById('studentDayInput').value)
+                ? document.getElementById('studentDayInput').value
+                : 'mon';
+            const time = document.getElementById('studentTimeInput').value;
+            const status = document.getElementById('studentStatusInput').value;
+
+            if (!name) return;
+            if (!Array.isArray(activeMod.students)) activeMod.students = [];
+
+            if (id) {
+                const target = activeMod.students.find(s => s.id === id);
+                if (target) {
+                    target.name = name;
+                    target.diagnosis = diagnosis;
+                    target.day = day;
+                    target.time = time;
+                    target.status = status;
+                }
+                showToast(t('toastStudentUpdated'));
+            } else {
+                activeMod.students.push({
+                    id: 'stu_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+                    name,
+                    diagnosis,
+                    day,
+                    time,
+                    status
+                });
+                showToast(t('toastStudentAdded'));
+            }
+
+            saveState();
+            closeModal('studentModal');
+            renderAll();
+        }
+
+        function setAttendance(studentId, newStatus) {
+            const activeMod = getActiveModule();
+            if (!activeMod) return;
+            const stu = (activeMod.students || []).find(s => s.id === studentId);
+            if (!stu) return;
+
+            stu.status = newStatus;
+            saveState();
+            renderJournal();
+        }
+
+        function openDeleteStudentConfirm(studentId) {
+            const activeMod = getActiveModule();
+            if (!activeMod) return;
+            const stu = (activeMod.students || []).find(s => s.id === studentId);
+            if (!stu) return;
+
+            document.getElementById('confirmTitle').textContent = t('confirmTitle');
+            document.getElementById('confirmMessage').textContent = t('confirmDeleteStudentMsg', { name: stu.name });
+
+            pendingConfirmCallback = () => {
+                activeMod.students = activeMod.students.filter(s => s.id !== studentId);
+                saveState();
+                renderAll();
+                showToast(t('toastStudentDeleted'));
+            };
+
+            openModal('confirmModal');
+        }
+
+        document.getElementById('confirmActionBtn').addEventListener('click', () => {
+            if (typeof pendingConfirmCallback === 'function') {
+                pendingConfirmCallback();
+            }
+            pendingConfirmCallback = null;
+            closeModal('confirmModal');
+        });
+
+        /* ================= MODALS, BACKUP & TOAST ================= */
+        function openModal(id) {
+            document.getElementById(id).classList.add('open');
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).classList.remove('open');
+        }
+
+        document.querySelectorAll('.modal-overlay').forEach(overlay => {
+            overlay.addEventListener('click', e => {
+                if (e.target === overlay) {
+                    overlay.classList.remove('open');
+                }
+            });
+        });
+
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape') {
+                document.querySelectorAll('.modal-overlay.open').forEach(m => m.classList.remove('open'));
+            }
+        });
+
+        function exportBackup() {
+            const dataStr = JSON.stringify(state, null, 2);
+            const blob = new Blob([dataStr], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            const dateStamp = new Date().toISOString().slice(0, 10);
+            a.href = url;
+            a.download = `newlife-journal-${dateStamp}.json`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast(t('toastExported'));
+        }
+
+        function triggerImportBackup() {
+            document.getElementById('importFileInput').click();
+        }
+
+        function importBackup(event) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = () => {
+                try {
+                    const parsed = JSON.parse(reader.result);
+                    if (!parsed || !Array.isArray(parsed.modules)) {
+                        showToast(t('toastImportError'), true);
+                        return;
+                    }
+                    state = {
+                        lang: ['az', 'ru', 'en'].includes(parsed.lang) ? parsed.lang : state.lang,
+                        activeModuleId: parsed.activeModuleId || (parsed.modules[0] ? parsed.modules[0].id : null),
+                        modules: parsed.modules
+                    };
+                    saveState();
+                    setLanguage(state.lang);
+                    showToast(t('toastImported'));
+                } catch (err) {
+                    showToast(t('toastImportError'), true);
+                }
+            };
+            reader.readAsText(file);
+            event.target.value = '';
+        }
+
+        let toastTimer = null;
+        function showToast(message, isError = false) {
+            const toast = document.getElementById('toast');
+            const icon = document.getElementById('toastIcon');
+            document.getElementById('toastText').textContent = message;
+            icon.className = isError ? 'ph-fill ph-warning-circle' : 'ph-fill ph-check-circle';
+            icon.style.color = isError ? '#f87171' : '#2dd4bf';
+            toast.classList.add('show');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.remove('show');
+            }, 2600);
+        }
+
+        function getInitials(name = '') {
+            return name
+                .trim()
+                .split(/\s+/)
+                .slice(0, 2)
+                .map(part => part[0] ? part[0].toUpperCase() : '')
+                .join('') || '?';
+        }
+
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        setLanguage(state.lang || 'az');
+    </script>
+</body>
+</html>
